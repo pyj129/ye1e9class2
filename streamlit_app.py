@@ -34,17 +34,15 @@ b = st.sidebar.slider(
     help="Period = 2π/b"
 )
 
-m_steps = np.array([-np.pi, -5*np.pi/6, -2*np.pi/3, -np.pi/2, -np.pi/3, -np.pi/6, 0, 
-                     np.pi/6, np.pi/3, np.pi/2, 2*np.pi/3, 5*np.pi/6, np.pi])
-m_idx = st.sidebar.slider(
+m = st.sidebar.slider(
     "$m$ (Horizontal Shift)",
-    min_value=0,
-    max_value=len(m_steps) - 1,
-    value=6,
-    step=1,
-    help="Shift along x-axis"
+    min_value=-np.pi,
+    max_value=np.pi,
+    value=0.0,
+    step=np.pi / 2,
+    format="%.2f",
+    help="Shift along x-axis by π/2 increments"
 )
-m = m_steps[m_idx]
 
 n = st.sidebar.slider(
     "$n$ (Vertical Shift)",
